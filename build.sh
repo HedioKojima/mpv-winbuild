@@ -77,27 +77,16 @@ build() {
     ninja -C $buildroot/build$bit download
     ninja -C $buildroot/build$bit patch
 
-    ninja -C $buildroot/build$bit qbittorrent
-    ninja -C $buildroot/build$bit curl mediainfo mimalloc
-    ninja -C $buildroot/build$bit mpv mpv-menu-plugin mpv-debug-plugin mpc-qt
+    ninja -C $buildroot/build$bit mimalloc
+    ninja -C $buildroot/build$bit mpv
 
     sudo wine ./minject.exe $buildroot/build$bit/mpv-*/mpv.exe --inplace -y
     sudo wine ./minject.exe $buildroot/build$bit/mpv-*/mpv-legacy.exe --inplace -y
     sudo wine ./minject.exe $buildroot/build$bit/install/$arch-w64-mingw32/bin/ffmpeg.exe --inplace -y
-    sudo wine ./minject.exe $buildroot/build$bit/install/$arch-w64-mingw32/bin/curl.exe --inplace -y
-    sudo wine ./minject.exe $buildroot/build$bit/install/$arch-w64-mingw32/bin/mujs.exe --inplace -y
-    sudo wine ./minject.exe $buildroot/build$bit/install/$arch-w64-mingw32/bin/mediainfo.exe --inplace -y
-    sudo wine ./minject.exe $buildroot/build$bit/install/$arch-w64-mingw32/bin/qbittorrent.exe --inplace -y
-    sudo wine ./minject.exe $buildroot/build$bit/install/$arch-w64-mingw32/bin/mpc-qt.exe --inplace -y
 
     llvm-strip -s $buildroot/build$bit/mpv-*/mpv.exe
     llvm-strip -s $buildroot/build$bit/mpv-*/mpv-legacy.exe
     llvm-strip -s $buildroot/build$bit/install/$arch-w64-mingw32/bin/ffmpeg.exe
-    llvm-strip -s $buildroot/build$bit/install/$arch-w64-mingw32/bin/curl.exe
-    llvm-strip -s $buildroot/build$bit/install/$arch-w64-mingw32/bin/mujs.exe
-    llvm-strip -s $buildroot/build$bit/install/$arch-w64-mingw32/bin/mediainfo.exe
-    llvm-strip -s $buildroot/build$bit/install/$arch-w64-mingw32/bin/qbittorrent.exe
-    llvm-strip -s $buildroot/build$bit/install/$arch-w64-mingw32/bin/mpc-qt.exe
     llvm-strip -s $buildroot/build$bit/install/$arch-w64-mingw32/bin/mimalloc.dll
     llvm-strip -s $buildroot/build$bit/install/$arch-w64-mingw32/bin/vulkan-1.dll
 
